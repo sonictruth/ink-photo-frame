@@ -15,8 +15,7 @@ PROJECT_DIR = Path(__file__).resolve().parent
 PARTITIONS_CSV = PROJECT_DIR / "partitions.csv"
 
 # Matches the panel's native resolution in display.cpp (GxEPD2_750c_Z08).
-LANDSCAPE_BOX = (800, 480)
-PORTRAIT_BOX = (480, 800)
+PANEL_BOX = (800, 480)
 
 SOURCE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".gif", ".tif", ".tiff", ".webp"}
 
@@ -45,9 +44,11 @@ def spiffs_partition_size(csv_path: Path) -> int:
 def resize_for_panel(img: Image.Image) -> Image.Image:
     img = ImageOps.exif_transpose(img)
     img = img.convert("RGB")
-    box = LANDSCAPE_BOX if img.width >= img.height else PORTRAIT_BOX
-    img.thumbnail(box, Image.LANCZOS)
-    return img
+    img.thumbnail(PANEL_BOX, Image.LANCZOS)
+    # Portrait photos are centered on a white 800x480 canvas so the firmware shows them upright.
+    canvas = Image.new("RGB", PANEL_BOX, "white")
+    canvas.paste(img, ((PANEL_BOX[0] - img.width) // 2, (PANEL_BOX[1] - img.height) // 2))
+    return canvas
 
 
 def extract_year(img: Image.Image):

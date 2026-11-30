@@ -78,7 +78,7 @@ Useful options: `--max-images N` (default 80), `--quality N` (default 45), `--im
 
 The script:
 
-1. Picks a random sample from each bucket, resized to fit 800×480 (landscape) or 480×800 (portrait)
+1. Picks a random sample from each bucket, resized to fit 800×480 and centered on a white 800×480 canvas (portrait photos get white side bars and are shown upright on the landscape panel)
 2. Draws the EXIF capture year in the bottom corner
 3. Saves baseline JPEGs into `data/` (progressive JPEG is not supported by the decoder)
 4. Packs the SPIFFS image, dropping the newest picks until everything fits the partition
