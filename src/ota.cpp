@@ -53,9 +53,9 @@ void enterOtaMode()
 
   uint32_t lastActivity = millis();
 
-  // Only the filesystem (images) partition is updatable: partitions.csv has a single
-  // "ota_0" app slot, so a firmware update would target the partition this code is
-  // currently running from. Restart immediately to refuse it before anything is written.
+  // Only the filesystem (images) partition is updatable: partitions.csv has only a
+  // "factory" app partition (no OTA slots), so a firmware update would target the partition
+  // this code is currently running from. Restart immediately to refuse it before anything is written.
   ArduinoOTA.onStart([]()
                       {
     if (ArduinoOTA.getCommand() != U_SPIFFS)

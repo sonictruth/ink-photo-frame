@@ -93,13 +93,13 @@ Once the frame is on your network, hold the BOOT button while powering it on (or
 - **Lifecycle** (`src/main.cpp`): deep sleep for 12 hours → wake → LED reset-reason code → optional OTA mode → pick a random JPEG from SPIFFS → render → sleep. Brownout restarts are counted in RTC memory; three in a row (or a panic/watchdog reset) put the device back to sleep without touching the display.
 - **Rendering** (`src/display.cpp`): JPEGDEC decodes the file while two 1-bpp planes are filled from heap — one for black, one for red — with Stucki error diffusion mapping each pixel to the nearest palette color, then both planes are pushed to the panel.
 - **Storage** (`src/storage.cpp`): SPIFFS holds the resized JPEGs; the picker counts them, picks one at random via `esp_random()`.
-- **OTA** (`src/ota.cpp`): ArduinoOTA, filesystem partition only. `partitions.csv` has a single `ota_0` app slot with no room for an A/B firmware update, so a firmware upload request makes the device restart rather than overwrite the partition it's running from. Image updates use the `esp32dev_ota` environment (`pio run -e esp32dev_ota -t uploadfs --upload-port <ip>`), which `flash_images.py` drives for you.
+- **OTA** (`src/ota.cpp`): ArduinoOTA, filesystem partition only. `partitions.csv` has only a `factory` app partition (no `otadata` or OTA slots), so a firmware upload request makes the device restart rather than overwrite the partition it's running from. Image updates use the `esp32dev_ota` environment (`pio run -e esp32dev_ota -t uploadfs --upload-port <ip>`), which `flash_images.py` drives for you.
 
 ## Project layout
 
 ```
 ├── platformio.ini        # PlatformIO config (esp32dev + esp32dev_ota environments)
-├── partitions.csv        # 1.25 MB app slot + ~2.7 MB SPIFFS for images
+├── partitions.csv        # 0.875 MB app + ~3.06 MB SPIFFS for images
 ├── flash_images.py       # Host-side: resize, caption, pack, upload images
 ├── images/               # Your source photos (not committed)
 ├── data/                 # Resized output packed into SPIFFS (generated)
