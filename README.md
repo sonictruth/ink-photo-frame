@@ -29,6 +29,7 @@ Panel wiring (also noted in `src/display.cpp`):
 | MISO (HSPI, remapped) | 12 |
 | MOSI (HSPI, remapped) | 14 |
 
+- **DIP switch 2 (Waveshare driver board)** — powers the USB-serial chip. Keep it ON to flash or use the serial monitor; turn it OFF afterwards to save battery.
 - **BOOT button (GPIO 0)** — held down during power-on to enter OTA mode
 - **Status LED (GPIO 2)** — blink codes on boot:
   - 1 long blink: power-on
